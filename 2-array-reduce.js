@@ -13,7 +13,7 @@ const orang = [
 ];
 const dikelompokkan = orang.reduce((acc, curr) => {
     const peran = curr.peran;
-    if(!acc[peran]){
+    if (!acc[peran]) {
         acc[peran] = [];
     }
     acc[peran].push(curr.nama);
@@ -25,8 +25,19 @@ const buah = ["apel", "pisang", "apel", "jeruk", "pisang", "apel"];
 const hitungBuah = buah.reduce((acc, curr) => {
     acc[curr] = (acc[curr] || 0) + 1;
     return acc;
-},{});
+}, {});
 console.log(hitungBuah);
 
 const arrayBertingkat = [[1, 2], [3, 4], [5, 6]];
 console.log(arrayBertingkat.reduce((acc, curr) => acc.concat(curr), []));
+
+const transactions = [
+    { type: 'income', amount: 100 },
+    { type: 'expense', amount: 50 },
+    { type: 'income', amount: 200 }
+];
+
+const totalIncome = transactions
+    .filter(transaction => transaction.type === 'income')
+    .reduce((acc, curr) => acc + curr.amount, 0);
+console.log(totalIncome);
