@@ -1,0 +1,32 @@
+const numbers = [10, 20, 40, 30];
+
+const total = numbers.reduce((acc, curr) => acc + curr, 0);
+console.log(total);
+
+const nilaiTertinggi = numbers.reduce((acc, curr) => acc > curr ? acc : curr, numbers[0]);
+console.log(nilaiTertinggi);
+
+const orang = [
+    { nama: "Budi", peran: "Developer" },
+    { nama: "Siti", peran: "Designer" },
+    { nama: "Andi", peran: "Developer" }
+];
+const dikelompokkan = orang.reduce((acc, curr) => {
+    const peran = curr.peran;
+    if(!acc[peran]){
+        acc[peran] = [];
+    }
+    acc[peran].push(curr.nama);
+    return acc;
+}, {});
+console.log(dikelompokkan);
+
+const buah = ["apel", "pisang", "apel", "jeruk", "pisang", "apel"];
+const hitungBuah = buah.reduce((acc, curr) => {
+    acc[curr] = (acc[curr] || 0) + 1;
+    return acc;
+},{});
+console.log(hitungBuah);
+
+const arrayBertingkat = [[1, 2], [3, 4], [5, 6]];
+console.log(arrayBertingkat.reduce((acc, curr) => acc.concat(curr), []));
