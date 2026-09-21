@@ -41,3 +41,6 @@ const totalIncome = transactions
     .filter(transaction => transaction.type === 'income')
     .reduce((acc, curr) => acc + curr.amount, 0);
 console.log(totalIncome);
+
+const sum = (...numbers) => numbers.reduce((acc, curr) => acc + curr,0);
+console.log(sum(1,2,3));
