@@ -1,0 +1,19 @@
+
+# --- standar (dijaga) ---
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
+coverage/
+.next/
+.nuxt/
+vendor/
+*.log
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+.DS_Store
